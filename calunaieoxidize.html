@@ -1,0 +1,741 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calunaie Oxidize</title>
+  <!-- Font Awesome for icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-aKQ+AlwRRU1T+Ga0bmgmcmn8UXu6LTK0nVfL1lxhXxIklkGX2J9ZqZrJdw0Q2x1wG6qG+tu1yUdTG2O7+I/u8A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #070707;
+      --text: #fff;
+      --muted: rgba(255, 255, 255, 0.75);
+      --primary: #03c9a9;
+      --shadow: rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff;
+      color: var(--bg);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fffdfd;
+      color: var(--bg);
+      box-shadow: 0 10px 20px rgba(211, 97, 97, 0.15);
+    }
+
+    .navbar__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.25rem;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand__logo {
+      display: grid;
+      grid-template-columns: repeat(2, 22px);
+      grid-template-rows: repeat(2, 22px);
+      gap: 4px;
+    }
+
+    .brand__logo span {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #1ae3c1 0%, #10709c 100%);
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      min-width: 0;
+    }
+
+    .brand__title {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+    }
+
+    .brand__subtitle {
+      font-size: 0.7rem;
+      color:black;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav__list {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav__item a {
+      font-weight: 600;
+      color:#f8f5f5;
+      text-transform: uppercase;
+      padding: 0.25rem 0.35rem;
+      border-radius: 999px;
+      transition: background 160ms ease, color 160ms ease;
+      font-size: 0.95rem;
+    }
+
+    .nav__item a:hover,
+    .nav__item a:focus-visible {
+      background: rgb(241, 241, 241);
+      outline: none;
+    }
+
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .nav__icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgb(250, 249, 249);
+      transition: background 160ms ease;
+      color: var(--bg);
+    }
+
+    .nav__icon:hover,
+    .nav__icon:focus-visible {
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+    }
+
+    .nav__icon--pill {
+      padding: 0.4rem 0.6rem;
+    }
+
+    .nav__icon--pill svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .products {
+      padding: 4rem 1.25rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      color: #0f0f0f;
+    }
+
+    .products__header {
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .products__title {
+      margin: 0;
+      font-size: clamp(1.9rem, 2.8vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .products__subtitle {
+      margin: 0.75rem auto 0;
+      color: rgba(0, 0, 0, 0.55);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .products__divider {
+      width: 75px;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 999px;
+      margin: 1.8rem auto 0;
+    }
+
+    .products__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .product-card {
+      position: relative;
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .product-card__badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(255, 92, 74, 0.95);
+      color: #fff;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .product-card__image {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+    }
+
+    .product-card__title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 0.55rem;
+    }
+
+    .product-card__pricing {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .product-card__old {
+      color: rgba(0, 0, 0, 0.45);
+      text-decoration: line-through;
+      font-size: 0.95rem;
+    }
+
+    .product-card__new {
+      color: #111;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .product-card__cta {
+      margin-top: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.75rem 0;
+      border-radius: 999px;
+      background: rgba(3, 201, 169, 0.12);
+      color: #036e5b;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: none;
+    }
+
+    .product-card__cta:hover {
+      background: rgba(3, 201, 169, 0.18);
+    }
+
+    .paths {
+      padding: 3rem 1.25rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+      color: #0f0f0f;
+    }
+
+    .paths__header {
+      max-width: 720px;
+      margin: 0 auto 2rem;
+    }
+
+    .paths__title {
+      margin: 0;
+      font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .paths__subtitle {
+      margin: 0.75rem auto 0;
+      color: rgba(0, 0, 0, 0.55);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .paths__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .path-card {
+      padding: 1rem;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .path-card__image {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 0.9rem;
+    }
+
+    .path-card__label {
+      font-size: 0.9rem;
+      color: rgba(0, 0, 0, 0.7);
+      word-break: break-all;
+      background: rgba(0, 0, 0, 0.04);
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      color:#ffffff;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .footer {
+      background: #111;
+      color: rgba(236, 236, 236, 0.85);
+      padding: 4rem 1.25rem 2.5rem;
+    }
+
+    .footer__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .footer__col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer__title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 0 0 0.75rem;
+      color: #fff;
+    }
+
+    .footer__text,
+    .footer__link {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .footer__link {
+      text-decoration: none;
+      display: inline-block;
+      padding: 0.2rem 0;
+    }
+
+    .footer__link:hover {
+      color: rgba(255, 255, 255, 1);
+    }
+
+    .footer__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer__list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .footer__divider {
+      height: 1px;
+      background: rgba(155, 153, 153, 0.12);
+      margin: 2.5rem 0 1.5rem;
+    }
+
+    .footer__bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .footer__payments {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer__payments svg {
+      width: 36px;
+      height: 22px;
+      opacity: 0.65;
+      transition: opacity 160ms ease;
+    }
+
+    .footer__payments svg:hover {
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+      }
+
+      body {
+        padding-top: 72px;
+      }
+
+      .navbar__inner {
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .brand {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .brand__title {
+        font-size: 0.9rem;
+      }
+
+      .brand__subtitle {
+        font-size: 0.65rem;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      
+      }
+
+      .nav {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(8, 8, 8, 0.96);
+        padding: 1.25rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        transform: translateY(-110%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 220ms ease, opacity 220ms ease;
+        z-index: 999;
+      }
+
+      .nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav__list {
+        flex-direction: column;
+        gap: 1.1rem;
+        width: 100%;
+      }
+
+      .nav__actions {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 1rem;
+      }
+
+      .products__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-card {
+        padding: 1rem;
+      }
+
+      .footer__inner {
+        grid-template-columns: 1fr;
+      }
+
+      .footer__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar__inner">
+      <div class="brand">
+        <div class="brand__logo">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="brand__text">
+          <span class="brand__title">CALAUNIE OXIDIZE</span>
+          <span class="brand__subtitle">POWERING WITH PRECISION</span>
+        </div>
+      </div>
+
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#home">Home</a></li>
+          <li class="nav__item"><a href="#product">Product</a></li>
+          <li class="nav__item"><a href="#enrichment">D&O Enrichment</a></li>
+          <li class="nav__item"><a href="#about">About</a></li>
+          <li class="nav__item"><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav__actions">
+          <a href="#" class="nav__icon" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm11.707 18.293-5.388-5.388A9.937 9.937 0 0 0 20 10a10 10 0 1 0-10 10 9.937 9.937 0 0 0 4.905-1.681l5.388 5.388a1 1 0 0 0 1.414-1.414z"/></svg>
+          </a>
+          <a href="#" class="nav__icon" aria-label="Location">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M12 2a6 6 0 0 0-6 6c0 4.8 6 12 6 12s6-7.2 6-12a6 6 0 0 0-6-6zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+          </a>
+          <a href="#" class="nav__icon" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm2 0v.01L12 13l8-6.99V6H4zm16 2.236L12.618 13.4a1 1 0 0 1-1.236 0L4 8.236V18h16V8.236z"/></svg>
+          </a>
+          <a href="#" class="nav__icon" aria-label="Hours">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm1 11.59V7a1 1 0 0 0-2 0v6c0 .28.11.53.29.71l3.29 3.29a1 1 0 0 0 1.42-1.42z"/></svg>
+          </a>
+          <a href="#" class="nav__icon" aria-label="Call">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.11-.21 11.36 11.36 0 0 0 3.56.57 1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.56 1 1 0 0 1-.21 1.11z"/></svg>
+          </a>
+          <a href="#" class="nav__icon" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M16.85 7.15a4.5 4.5 0 0 0-6.36 0 4.5 4.5 0 0 0 0 6.36l.3.3-.08.46-.5 2.4a.5.5 0 0 1-.92-.34l.08-.54-.3-.3a6 6 0 0 1 8.48-8.48 6 6 0 0 1 0 8.48l-1.37 1.37a2 2 0 0 1-2.83 0l-.5-.5a2 2 0 0 1 0-2.83l1.37-1.37a4.5 4.5 0 0 0 0-6.36z"/></svg>
+          </a>
+          <a href="#" class="nav__icon" aria-label="Cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M7 18a2 2 0 1 0 2 2 2 2 0 0 0-2-2zm10 0a2 2 0 1 0 2 2 2 2 0 0 0-2-2zM7.2 14h9.6a1 1 0 0 0 .94-.67l2.08-5.23A1 1 0 0 0 19.8 7H6.2L5.44 4.2A1 1 0 0 0 4.5 3.5H2a1 1 0 0 0 0 2h1.38l1.9 8.5A3 3 0 0 0 7.2 14z"/></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-width image section #1: replace the src with your first image path -->
+    <section style="width: 100%; overflow: hidden;">
+      <img id="fullImage1" src="./Screenshot 2026-03-14 095201.jpg" alt="Full width 1" style="width: 100%; height: auto; display: block;" />
+    </section>
+
+    <!-- Full-width image section #2: replace the src with your second image path -->
+    <section style="width: 100%; overflow: hidden; margin-top: 1rem;">
+      <img id="fullImage2" src="./Fisrt4.jpg" alt="Full width 2" style="width: 100%; height: auto; display: block;" />
+    </section>
+
+    <!-- Full-width image section #3: replace the src with your third image path -->
+    <section style="width: 100%; overflow: hidden; margin-top: 1rem;">
+      <img id="fullImage3" src="./Second7.jpg" alt="Full width 3" style="width: 100%; height: auto; display: block;" />
+    </section>
+
+    <!-- Product collection section (matches provided screenshot) -->
+    <section class="products">
+      <div class="products__header">
+        <h2 class="products__title">Caluanie Muelear Oxidize Collection</h2>
+        <p class="products__subtitle">Explore our full spectrum of oxidizing agents</p>
+        <div class="products__divider"></div>
+      </div>
+
+      <div class="products__grid">
+        <article class="product-card">
+          <div class="product-card__badge">Sale!</div>
+          <img class="product-card__image" src="./1 liter.jpg" alt="Calaunie Muelear Oxidize 1L" />
+          <h3 class="product-card__title">Calaunie Muelear Oxidize 1 Liter</h3>
+          <div class="product-card__pricing">
+            <span class="product-card__old">$1,500.00</span>
+            <span class="product-card__new">$1,150.00</span>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card__badge">Sale!</div>
+          <img class="product-card__image" src="./1.5 Liter .jpg" alt="Calaunie Muelear Oxidize 1.5L" />
+          <h3 class="product-card__title">Calaunie Muelear Oxidize 1.5 Liter</h3>
+          <div class="product-card__pricing">
+            <span class="product-card__old">$2,100.00</span>
+            <span class="product-card__new">$1,550.00</span>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card__badge">Sale!</div>
+          <img class="product-card__image" src="./5 liter .jpg" alt="Calaunie Muelear Oxidize 5L" />
+          <h3 class="product-card__title">Calaunie Muelear Oxidize 5 Liter</h3>
+          <div class="product-card__pricing">
+            <span class="product-card__old">$3,000.00</span>
+            <span class="product-card__new">$2,550.00</span>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card__badge">Sale!</div>
+          <img class="product-card__image" src="./10 liter.jpg" alt="Calaunie Muelear Oxidize 10L" />
+          <h3 class="product-card__title">Calaunie Muelear Oxidize 10 Liter</h3>
+          <div class="product-card__pricing">
+            <span class="product-card__old">$6,500.00</span>
+            <span class="product-card__new">$5,030.00</span>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card__badge">Sale!</div>
+          <img class="product-card__image" src="./50 liter.jpg" alt="Calaunie Muelear Oxidize 50L" />
+          <h3 class="product-card__title">Calaunie Muelear Oxidize 50 Liter</h3>
+          <div class="product-card__pricing">
+            <span class="product-card__old">$35,000.00</span>
+            <span class="product-card__new">$25,000.00</span>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card__badge">Sale!</div>
+          <img class="product-card__image" src="./16 liter.jpg" alt="Calaunie Muelear Oxidize 16L" />
+          <h3 class="product-card__title">Calaunie Muelear Oxidize 16 Liter</h3>
+          <div class="product-card__pricing">
+            <span class="product-card__old">$12,000.00</span>
+            <span class="product-card__new">$9,200.00</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Single full-width image after products (replace src with your image path) -->
+    <section style="width: 100%; overflow: hidden; margin-top: 2rem;">
+      <img id="afterProductsImage" src="./iso.jpg" alt="Full width after products" style="width: 100%; height: auto; display: block;" />
+    </section>
+
+    <!-- Footer (matches screenshot layout) -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__col">
+          <h3 class="footer__title">Contact us</h3>
+          <p class="footer__text">EU Address: Leichlinger Str. 14, 40764 Langenfeld (Rheinland), Germany</p>
+          <p class="footer__text">USA Address: 503 South 770 East Hyrum, Utah 84319</p>
+          <p class="footer__text">WhatsApp NO: +49 1512 7928050</p>
+          <p class="footer__text">Email: info@calunaieoxidize.com</p>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__title">Quick links</h3>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#about">About</a></li>
+            <li><a class="footer__link" href="#contact">Contact</a></li>
+            <li><a class="footer__link" href="#product">Product Offerings</a></li>
+            <li><a class="footer__link" href="#enrichment">D&O Enrichment</a></li>
+            <li><a class="footer__link" href="#blog">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__title">Our products</h3>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Caluanie Muelear Oxidize 5L</a></li>
+            <li><a class="footer__link" href="#">Caluanie Muelear Oxidize Pasteurize 200L</a></li>
+            <li><a class="footer__link" href="#">Caluanie Muelear Oxidize 50L</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <h3 class="footer__title">Follow us</h3>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Facebook</a></li>
+            <li><a class="footer__link" href="#">Twitter</a></li>
+            <li><a class="footer__link" href="#">Google</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__divider"></div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Calunaie Oxidize. All rights reserved.</span>
+        <div class="footer__payments">
+          <svg viewBox="0 0 42 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M5 0h8.234l1.344 5.541H17.76L17.38 0h5.02l-.308 5.541h2.826L24.99 0h6.147v.99H25.85l.542 4.24h2.316L28.166 0H34.1v.99h-3.494l.544 4.22h5.043v.99H31.444l.668 5.071c.104.79.426 1.252 1.058 1.252.608 0 1.026-.418 1.194-1.11l.828-3.548h1.022l-.734 3.83c-.293 1.53-1.398 2.66-3.05 2.66-2.148 0-3.514-1.394-3.798-4.24l-.748-5.69h-2.46v-.99h1.645L22.664 0H17.44l.386 5.541H14.78L14.24 0H9.067L8.317 6.531H5V0zm27.652 14.295c.63 0 1.238-.611 1.238-1.47 0-.86-.608-1.47-1.238-1.47-.63 0-1.238.61-1.238 1.47 0 .86.608 1.47 1.238 1.47zm2.19-1.47c0 .86.608 1.47 1.238 1.47.63 0 1.238-.61 1.238-1.47 0-.86-.608-1.47-1.238-1.47-.63 0-1.238.61-1.238 1.47z"/></svg>
+          <svg viewBox="0 0 40 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M7.25 0C3.25 0 0 2.75 0 6.15V19.85C0 23.25 3.25 26 7.25 26h25.5c4 0 7.25-2.75 7.25-6.15V6.15C40 2.75 36.75 0 32.75 0H7.25zM12.517 7.887c.06-.17.09-.37.09-.58 0-1.01-.82-1.83-1.83-1.83H6.44v10.84h4.316c1.01 0 1.83-.82 1.83-1.83v-3.44c0-.78-.5-1.45-1.2-1.72.7-.26 1.2-.99 1.2-1.77v-.01zm12.072 4.912c-.14-1.06-.04-2.49 1.8-2.49 1.85 0 1.8 1.91 1.8 2.46 0 1.96-1.95 2.77-3.75 2.77h-1.82l.1-2.74h1.67c.64 0 1.75-.08 1.75-1.7 0-1.5-1.2-1.7-1.99-1.7h-1.48v6.14h-2.01V8.57h1.9l.1 1.12h.04c.27-.5 1.04-1.09 2.33-1.09 2.77 0 3.03 1.86 3.03 3.56 0 2.25-1.24 3.66-3.43 3.66h-1.75l-.07-2.89h1.68c.8 0 1.17-.3 1.17-.93 0-.57-.36-.88-1.03-.88h-1.81v4.7h-2.01V8.57h1.7l.1 1.13h.02z"/></svg>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
